@@ -1,0 +1,2 @@
+Drop real employer logo files here (e.g. amazon.png, jpmorgan.png).
+See components/CompanyLogos.tsx for how to wire each one in.

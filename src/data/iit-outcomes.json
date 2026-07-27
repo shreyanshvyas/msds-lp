@@ -1,0 +1,49 @@
+{
+  "classYear": "Class of 2025",
+  "sourceNote": "Career Services collected surveys from 90% of the 2025 graduating class (First Destination survey).",
+  "employment": [
+    { "status": "Employed Full Time", "percent": 85.6 },
+    { "status": "Seeking Employment", "percent": 5.8 },
+    { "status": "Other (Part-time, Continuing Ed., Volunteer, Not Seeking)", "percent": 8.6 }
+  ],
+  "salarySummary": {
+    "mean": 78014,
+    "median": 72000,
+    "note": "Based on student-reported starting salaries and OPT data, advanced-degree graduates, Class of 2025."
+  },
+  "topEmployers": [
+    "Leap of Faith (LOF), LLC.",
+    "Webber",
+    "Amazon",
+    "Bright Mind Enrichment and Schooling",
+    "Handshake",
+    "Interlake Mecalux",
+    "CVS Health",
+    "IDOM, Inc.",
+    "JPMorgan Chase & Co.",
+    "One Community Inc.",
+    "Rediantt LLC",
+    "Dragados USA",
+    "Ferrovial Construction US Corp.",
+    "Gabriel AI",
+    "Impact Partners Studio",
+    "Green2Gold",
+    "Lumena Energy",
+    "Pinnacle Architecture, Inc",
+    "Rebecca Everlene Trust Company",
+    "Tesla"
+  ],
+  "topEmployersNote": "This is the published ranked list of top employers (1-20) for advanced-degree graduates. Illinois Tech does not publish a hire count per employer, so this is shown as a ranked list, not a bar chart with quantities.",
+  "placementsByCountry": [
+    { "country": "United States", "percent": 98.26 },
+    { "country": "China", "percent": 0.26 },
+    { "country": "Saudi Arabia", "percent": 0.26 },
+    { "country": "France", "percent": 0.17 },
+    { "country": "Spain", "percent": 0.17 },
+    { "country": "United Kingdom", "percent": 0.09 },
+    { "country": "Netherlands", "percent": 0.09 },
+    { "country": "Austria", "percent": 0.09 },
+    { "country": "Kenya", "percent": 0.09 },
+    { "country": "Other", "percent": 0.54 }
+  ]
+}
