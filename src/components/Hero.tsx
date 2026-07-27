@@ -21,7 +21,7 @@ export default function Hero({ onApplyClick }: { onApplyClick: () => void }) {
         variants={staggerContainer}
         initial="hidden"
         animate="visible"
-        className="container-content relative z-10 px-6 pb-16 pt-40 sm:px-10 sm:pb-24 lg:px-16"
+        className="container-content relative z-10 px-6 pb-16 pt-28 sm:px-10 sm:pb-24 lg:px-16"
       >
         <motion.div variants={fadeIn} className="mb-6 flex flex-wrap items-center gap-3">
           <span className="rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-white ring-1 ring-white/25 backdrop-blur">
@@ -31,7 +31,7 @@ export default function Hero({ onApplyClick }: { onApplyClick: () => void }) {
 
         <motion.h1
           variants={fadeUp}
-          className="max-w-4xl text-balance text-4xl leading-[1.05] text-white sm:text-6xl lg:text-7xl"
+          className="max-w-4xl text-balance text-4xl leading-[1.05] text-white sm:text-6xl lg:text-5xl"
         >
           {program.name}
           <span className="mt-2 block text-edept-orange">Start in India. Graduate from Chicago, USA.</span>
