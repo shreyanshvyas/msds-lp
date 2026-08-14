@@ -30,11 +30,11 @@ export function LogoMarquee() {
     <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
       <div className="group flex w-max items-center gap-16 animate-marquee hover:[animation-play-state:paused]">
         {[...LOGOS, ...LOGOS].map((logo, i) => (
-          <div key={`${logo.src}-${i}`} className="flex h-12 w-24 shrink-0 items-center justify-center">
+          <div key={`${logo.src}-${i}`} className="flex h-12 w-28 shrink-0 items-center justify-center">
             <img
               src={logo.src}
               alt={logo.name}
-              className={`${logo.maxHeight || 'max-h-7'} max-w-full object-contain grayscale transition-[filter] duration-300 hover:grayscale-0`}
+              className={`${logo.maxHeight || 'max-h-9'} max-w-full object-contain duration-300 `}
             />
           </div>
         ))}

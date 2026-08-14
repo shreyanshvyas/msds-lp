@@ -1,184 +1,219 @@
-import { motion } from 'framer-motion';
-import { GraduationCap, ArrowRight } from 'lucide-react';
-import { fadeUp, staggerContainer, viewportOnce } from './Animations';
-import { program } from '@/lib/program-data';
-import indiaFlag from '@/assets/india-flag.png';
-import usaFlag from '@/assets/usa-flag.png';
+"use client";
 
-function TrackCard({
-  flag,
-  countryLabel,
-  eyebrow,
-  institution,
-  subtitle,
-  modules,
-  accent,
-  onApplyClick,
-}: {
-  flag: string;
-  countryLabel: string;
-  eyebrow: string;
+import { BookOpen, GraduationCap } from "lucide-react";
+import { motion } from "framer-motion";
+
+type CurriculumTrack = {
   institution: string;
   subtitle: string;
-  modules: readonly string[];
-  accent: 'india' | 'usa';
-  onApplyClick: () => void;
-}) {
-  const bgClass = accent === 'india' ? 'bg-flag-in' : 'bg-flag-us';
-  const chipClass =
-    accent === 'india'
-      ? 'bg-flag-in-saffron/15 text-orange-800'
-      : 'bg-flag-us-navy/10 text-[#0A3161]';
-  const buttonClass =
-    accent === 'india'
-      ? 'bg-flag-in-saffron hover:bg-flag-in-saffron/90'
-      : 'bg-flag-us-navy hover:bg-flag-us-navy/90';
+  modules: string[];
+};
+
+const curriculum = {
+  indiaTrack: {
+    institution: "Mahindra University",
+    subtitle: "Foundational & Applied Learning",
+    modules: [
+      "Programming for Data Science (Python)",
+      "Statistics & Probability for Analytics",
+      "Data Management & SQL",
+      "Data Visualisation & Business Intelligence",
+      "Introduction to Machine Learning",
+      "Cloud & Data Infrastructure Fundamentals",
+      "Applied Projects & Assessments",
+      "PGP certification at the end",
+    ],
+  },
+
+  usaTrack: {
+    institution: "Illinois Tech",
+    subtitle: "Master of Science in Data Science (STEM)",
+    modules: [
+      "Advanced Machine Learning",
+      "Artificial Intelligence Foundations",
+      "Big Data Analytics",
+      "Data Engineering & High-Performance Computing",
+      "Data Strategy & Governance",
+      "Capstone Project / Master’s Thesis",
+      "Industry-Oriented Project Work",
+      "Masters certification at the end",
+    ],
+  },
+};
+
+const trackImages = {
+  india: "/images/7.jpg",
+  usa: "/images/8.webp",
+};
+
+
+
+export default function CurriculumOverview() {
+  const tracks = [
+    {
+      key: "india",
+      data: curriculum.indiaTrack,
+      semester: "1",
+      duration: "1 Semester · ~6 Months · 9 Credits",
+      description:
+        "Study foundational and applied Data Science modules at Mahindra University.",
+      image: trackImages.india,
+    },
+    {
+      key: "usa",
+      data: curriculum.usaTrack,
+      semester: "2 - 4",
+      duration: "3 Semesters · ~18 Months · 24 Credits",
+      description:
+        "Advance your Data Science expertise through specialised, industry-oriented learning at Illinois Tech.",
+      image: trackImages.usa,
+    },
+  ];
 
   return (
-    <motion.div
-      variants={fadeUp}
-      className={`relative overflow-hidden rounded-2xl border border-edept-light-gray bg-white p-8 shadow-card ${bgClass}`}
-    >
-      {/* <div className="flex items-center justify-between">
-        <span
-          className={`inline-flex items-center gap-2.5 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-widest ${chipClass}`}
-        >
-          <img
-            src={flag}
-            alt=""
-            aria-hidden="true"
-            className="h-[18px] w-[18px] rounded-full object-cover ring-1 ring-black/5"
-          />
-          {countryLabel}
-        </span>
-        <GraduationCap className="text-slate-400" size={22} aria-hidden="true" />
-      </div> */}
+    <section className="w-full bg-[#fafafa] py-10  lg:pt-24">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
 
-{/* Edited for the flags. Upar wala part is the older one, single pill without the flags*/ }
-
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <img
-            src={flag}
-            alt=""
-            aria-hidden="true"
-            className="h-[22px] w-[22px] rounded-full object-cover ring-1 ring-white shadow-sm"
-          />
-
-          <span
-            className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold uppercase tracking-widest ${chipClass}`}
-          >
-            {countryLabel}
-          </span>
-        </div>
-
-        <GraduationCap className="text-slate-400" size={22} aria-hidden="true" />
-      </div>
-
-      <span className="mt-5 block text-xs font-semibold uppercase tracking-widest text-slate-500">
-        {eyebrow}
-      </span>
-      <h3 className="mt-2 text-xl">{institution}</h3>
-      <p className="mt-1 text-base text-slate-500">{subtitle}</p>
-
-      <ul className="mt-6 space-y-3">
-  {modules.map((m, index) => (
-    <li
-      key={m}
-      className={`flex items-center gap-2 text-base text-slate-600 ${
-        index === modules.length - 1 ? "font-bold text-slate-900" : ""
-      }`}
-    >
-      <span
-        className={`mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full ${
-          accent === "india"
-            ? "bg-flag-in-saffron"
-            : "bg-flag-us-navy"
-        }`}
-      />
-      <span>{m}</span>
-    </li>
-  ))}
-</ul>
-    </motion.div>
-  );
-}
-
-export default function CurriculumOverview({ onApplyClick }: { onApplyClick: () => void }) {
-  return (
-    <section id="curriculum" className="section-padding bg-edept-light-gray/40">
-      <div className="container-content">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          variants={fadeUp}
+        {/* ================= HEADER ================= */}
+      <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
           className="mx-auto max-w-3xl text-center"
         >
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-edept-orange">
-            Curriculum overview
+            Curriculum
           </p>
-          <h2 className="mt-3 text-3xl text-edept-dark sm:text-4xl">Two tracks, one degree</h2>
-          <p className="mt-4 text-lg text-slate-600">
-            {program.structure[0].duration} at {program.curriculum.indiaTrack.institution}, followed by
-            the on-campus phase at {program.curriculum.usaTrack.institution}.
-          </p>
+
+          <h2 className="mt-3 text-3xl font-semibold leading-tight text-edept-dark sm:text-4xl lg:text-5xl">
+            Two credentials, one seamless curriculum.
+          </h2>
+
         </motion.div>
 
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          variants={staggerContainer}
-          className="mt-12 grid gap-6 md:grid-cols-2"
-        >
-          <TrackCard
-            flag={indiaFlag}
-            countryLabel="India"
-            eyebrow={`India Track \u2014 ${program.structure[0].duration}`}
-            institution={program.curriculum.indiaTrack.institution}
-            subtitle={program.curriculum.indiaTrack.subtitle}
-            modules={program.curriculum.indiaTrack.modules}
-            accent="india"
-            onApplyClick={onApplyClick}
-          />
-          <TrackCard
-            flag={usaFlag}
-            countryLabel="USA"
-            eyebrow="USA Track"
-            institution={program.curriculum.usaTrack.institution}
-            subtitle={program.curriculum.usaTrack.subtitle}
-            modules={program.curriculum.usaTrack.modules}
-            accent="usa"
-            onApplyClick={onApplyClick}
-          />
-        </motion.div>
-        
-    <button
-  type="button"
-  onClick={onApplyClick}
-  className="
-    mx-auto
-    mt-8
-    flex
-    w-fit
-    items-center
-    gap-2
-    rounded-full
-    px-6
-    py-3
-    text-md
-    font-semibold
-    text-white
-    bg-edept-dark
-    shadow-card
-    transition-transform
-    hover:scale-[1.02]
-  "
->
-  Get program details
-  <ArrowRight size={16} aria-hidden="true" />
-</button>
+        {/* ================= STATS ================= */}
+ 
+        {/* ================= TRACKS ================= */}
+        <div className="mt-16 space-y-20 md:mt-20 md:space-y-24">
+
+          {tracks.map((track) => (
+            <div
+              key={track.key}
+              className="grid gap-8 md:grid-cols-[1fr_1.4fr] md:gap-x-12 lg:gap-x-14"
+            >
+
+              {/* ================= LEFT ================= */}
+              <div className="min-w-0">
+
+                {/* IMAGE */}
+                <div className="group overflow-hidden rounded-xl border border-neutral-200 bg-neutral-100">
+                  <img
+                    src={track.image}
+                    alt={track.data.institution}
+                    className="h-52 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] sm:h-60 md:h-52 lg:h-48"
+                  />
+                </div>
+
+                {/* SEMESTER */}
+                <p className="mt-7  text-[10px] uppercase tracking-[0.2em] text-[#12539F]">
+                  Semester {track.semester}
+                </p>
+
+                {/* UNIVERSITY */}
+                <h2 className="mt-3  text-3xl leading-tight tracking-tight text-neutral-900 sm:text-4xl">
+                  {track.data.institution}
+                </h2>
+
+                {/* DURATION */}
+                <p className="mt-2 text-sm font-medium text-[#EDA12E]">
+                  {track.duration}
+                </p>
+
+                {/* DESCRIPTION */}
+                <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-neutral-600">
+                  {track.description}
+                </p>
+
+                {/* SUBTITLE */}
+                <div className="mt-6 flex items-start gap-3">
+                  
+
+                  <div>
+
+                  </div>
+                </div>
+
+              </div>
+
+              {/* ================= RIGHT / MODULES ================= */}
+              <div className="min-w-0">
+
+                <div className="grid gap-3 sm:grid-cols-2">
+
+                  {track.data.modules.map((module, index) => {
+
+                    const isCredential =
+                      module.toLowerCase().includes("certification");
+
+                    return (
+                      <div
+                        key={module}
+                        className={`
+                          flex min-h-[82px] items-start gap-3 rounded-xl
+                          border px-5 py-4
+                          transition-all duration-300
+                          ${
+                            isCredential
+                              ? "border-[#12539F]/30 bg-[#12539F]/[0.04]"
+                              : "border-neutral-200 bg-white hover:border-[#12539F]/50 hover:shadow-sm"
+                          }
+                        `}
+                      >
+
+                        {/* ICON */}
+                        <BookOpen
+                          size={18}
+                          strokeWidth={1.7}
+                          className="mt-0.5 shrink-0 text-[#12539F]"
+                        />
+
+                        {/* MODULE */}
+                        <div className="min-w-0">
+
+                          <p
+                            className={`
+                              text-[15px] leading-[1.45]
+                              ${
+                                isCredential
+                                  ? "font-medium text-neutral-900"
+                                  : "text-neutral-700"
+                              }
+                            `}
+                          >
+                            {module}
+                          </p>
+
+                          {isCredential && (
+                            <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.15em] text-[#12539F]">
+                              Credential
+                            </p>
+                          )}
+
+                        </div>
+
+                      </div>
+                    );
+                  })}
+
+                </div>
+
+              </div>
+
+            </div>
+          ))}
+
+        </div>
       </div>
     </section>
   );

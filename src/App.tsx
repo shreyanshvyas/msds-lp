@@ -32,7 +32,7 @@ export default function App() {
         <Banner />
         <USPGrid />
         <ProgramOverview />
-        <CurriculumOverview onApplyClick={openModal} />
+        <CurriculumOverview  />
         <WhyChicago onApplyClick={openModal} />
         <AdmissionJourney onApplyClick={openModal} />
         <OutcomesCharts data={outcomesData} />
