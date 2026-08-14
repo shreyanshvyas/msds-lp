@@ -53,12 +53,9 @@ export default function LeadModal({ open, onClose }: { open: boolean; onClose: (
             <h2 id="lead-modal-title" className="pr-8 text-2xl text-edept-dark">
               Get program details
             </h2>
-            <p className="mt-2 text-base text-slate-600">
-              Share your details and an edept admissions counselor will walk
-              you through eligibility, fees, and next steps.
-            </p>
+        
             <div className="mt-6">
-              <CTAForm onSuccess={() => setTimeout(onClose, 2200)} />
+              <CTAForm  />
             </div>
           </motion.div>
         </motion.div>

@@ -1,73 +1,87 @@
-import { motion } from 'framer-motion';
-import { fadeUp, staggerContainer, viewportOnce } from './Animations';
-
-// Placeholder gallery — TODO: replace every entry with brochure photography
-// (campus life, labs, student cohorts) and update alt text accordingly.
 const galleryImages = [
   {
-    src: 'https://images.unsplash.com/photo-1571260899304-425eee4c7efc?q=80&w=1200&auto=format&fit=crop',
-    alt: 'TODO-REPLACE-students-studying-laptops.jpg — placeholder photo of students studying with laptops',
-    span: 'sm:col-span-2 sm:row-span-2',
+    src: "/images/1.jpg",
+    alt: "Students walking across campus",
   },
   {
-    src: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=900&auto=format&fit=crop',
-    alt: 'TODO-REPLACE-team-collaboration.jpg — placeholder photo of a student team collaborating',
-    span: '',
+    src: "/images/7.jpg",
+    alt: "Students playing sports",
   },
   {
-    src: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=900&auto=format&fit=crop',
-    alt: 'TODO-REPLACE-graduation-moment.jpg — placeholder photo of a graduation moment',
-    span: '',
+    src: "/images/2.jpg",
+    alt: "Students enjoying campus life",
   },
   {
-    src: 'https://images.unsplash.com/photo-1580927752452-89d86da3fa0a?q=80&w=900&auto=format&fit=crop',
-    alt: 'TODO-REPLACE-classroom-lecture.jpg — placeholder photo of a classroom lecture',
-    span: '',
+    src: "/images/6.jpg",
+    alt: "Students enjoying campus life",
+  },
+  {
+    src: "/images/3.jpg",
+    alt: "Students playing sports",
+  },
+  {
+    src: "/images/8.webp",
+    alt: "Student on campus",
+  },
+  {
+    src: "/images/4.jpg",
+    alt: "Student on campus",
+  },
+    {
+    src: "/images/5.jpg",
+    alt: "Students walking across campus",
   },
 ];
 
-export default function ImageGallery() {
+const CampusGallery = () => {
   return (
-    <section className="section-padding bg-white">
-      <div className="container-content">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          variants={fadeUp}
-          className="mx-auto max-w-2xl text-center"
-        >
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-edept-orange">
-            Student life
-          </p>
-          <h2 className="mt-3 text-3xl text-edept-dark sm:text-4xl">
-            From your first class in India to your first offer letter
-          </h2>
-        </motion.div>
+   <section className="w-full bg-white px-4 ">
+  <div className="grid gap-2 grid-cols-4">
+    {galleryImages.map((image, index) => (
+      <div
+        key={index}
+        className="
+          group
+          relative
+          h-[280px]
+          overflow-hidden
+          sm:h-[320px]
+          lg:h-[420px]
+        "
+      >
+        <img
+          src={image.src}
+          alt={image.alt}
+          className="
+            h-full
+            w-full
+            object-cover
+            transition-transform
+            duration-700
+            ease-[cubic-bezier(0.22,1,0.36,1)]
+            will-change-transform
+            group-hover:scale-[1.12]
+            group-hover:rotate-[2deg]
+          "
+        />
 
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          variants={staggerContainer}
-          className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:grid-rows-2"
-        >
-          {galleryImages.map((img) => (
-            <motion.div
-              key={img.src}
-              variants={fadeUp}
-              className={`relative aspect-square overflow-hidden rounded-2xl shadow-card ${img.span}`}
-            >
-              <img
-                src={img.src}
-                alt={img.alt}
-                loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-              />
-            </motion.div>
-          ))}
-        </motion.div>
+        {/* Subtle brand overlay */}
+        <div
+          className="
+            pointer-events-none
+            absolute
+            inset-0
+            bg-[#12539F]/0
+            transition-colors
+            duration-500
+            group-hover:bg-[#12539F]/10
+          "
+        />
       </div>
-    </section>
+    ))}
+  </div>
+</section>
   );
-}
+};
+
+export default CampusGallery;

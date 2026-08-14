@@ -1,31 +1,7 @@
-import { useMemo, useState } from 'react';
-import {
-  Chart as ChartJS,
-  ArcElement,
-  BarElement,
-  CategoryScale,
-  LinearScale,
-  Tooltip,
-  Legend,
-  type ChartData,
-} from 'chart.js';
-import { Doughnut, Bar } from 'react-chartjs-2';
+import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { fadeUp, viewportOnce } from './Animations';
 import type { IitOutcomesData } from '@/lib/iit-outcomes';
-
-ChartJS.register(ArcElement, BarElement, CategoryScale, LinearScale, Tooltip, Legend);
-
-const BRAND_PALETTE = ['#12539F', '#EDA130', '#C5DAF1', '#B80F0A', '#0B3A73', '#F5C77E'];
-
-type MetricKey = 'employment' | 'salary' | 'employers' | 'countries';
-
-const metricLabels: Record<MetricKey, string> = {
-  employment: 'Employment Status',
-  salary: 'Starting Salary',
-  employers: 'Top Employers',
-  countries: 'Placements by Country',
-};
 
 const currencyFmt = new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -33,100 +9,17 @@ const currencyFmt = new Intl.NumberFormat('en-US', {
   maximumFractionDigits: 0,
 });
 
+// Order in data.employment should be [Employed full-time, Seeking, ...others].
+// The first entry drives the hero stat below.
+const BAR_PALETTE = ['#12539F', '#EDA130', '#C5DAF1', '#0B3A73', '#F5C77E'];
+
 export default function OutcomesCharts({ data }: { data: IitOutcomesData }) {
-  const [metric, setMetric] = useState<MetricKey>('employment');
-
-  const employmentChart: ChartData<'doughnut'> = useMemo(
-    () => ({
-      labels: data.employment.map((e) => e.status),
-      datasets: [
-        {
-          label: 'Share of graduates (%)',
-          data: data.employment.map((e) => e.percent),
-          backgroundColor: BRAND_PALETTE,
-          borderWidth: 0,
-          radius: '96%',
-          cutout: '58%',
-        },
-      ],
-    }),
-    [data.employment],
+  const employment = data.employment;
+  const total = useMemo(
+    () => employment.reduce((sum, e) => sum + e.percent, 0),
+    [employment],
   );
-
-  // Only include countries with a meaningful share so the chart stays readable;
-  // real long-tail entries (each < 0.3%) are summarized in the "Other" note below the chart.
-  const significantCountries = useMemo(
-    () => data.placementsByCountry.filter((c) => c.percent >= 0.2),
-    [data.placementsByCountry],
-  );
-
-  const countriesChart: ChartData<'bar'> = useMemo(
-    () => ({
-      labels: significantCountries.map((c) => c.country),
-      datasets: [
-        {
-          label: 'Share of graduates (%)',
-          data: significantCountries.map((c) => c.percent),
-          backgroundColor: BRAND_PALETTE[2],
-          borderRadius: 8,
-          maxBarThickness: 56,
-        },
-      ],
-    }),
-    [significantCountries],
-  );
-
-  // const commonOptions = {
-  //   responsive: true,
-  //   maintainAspectRatio: false,
-  //   plugins: {
-  //     legend: {
-  //       position: 'bottom' as const,
-  //       labels: { usePointStyle: true, boxWidth: 8 },
-  //     },
-  //     tooltip: {
-  //       backgroundColor: '#12539F',
-  //       padding: 10,
-  //       cornerRadius: 8,
-  //     },
-  //   },
-  // };
-
-  /* Updated Commonoptions part for spacing using chart. */
-  const commonOptions = {
-    responsive: true,
-    maintainAspectRatio: false,
-    layout: {
-      padding: {
-        top: 8,
-        bottom: 40,
-      },
-    },
-    plugins: {
-      legend: {
-        position: 'bottom' as const,
-        labels: {
-          usePointStyle: true,
-          boxWidth: 10,
-          padding: 35,
-        },
-      },
-      tooltip: {
-        backgroundColor: '#12539F',
-        padding: 10,
-        cornerRadius: 8,
-      },
-    },
-  };
-
-  const verticalBarOptions = {
-    ...commonOptions,
-    scales: {
-      y: { beginAtZero: true, grid: { color: '#E5E7EB' } },
-      x: { grid: { display: false } },
-    },
-    plugins: { ...commonOptions.plugins, legend: { display: false } },
-  };
+  const headline = employment[0];
 
   return (
     <section id="outcomes" className="px-6 pt-16 pb-10 sm:px-10 sm:pt-24 sm:pb-14 lg:px-16">
@@ -145,8 +38,8 @@ export default function OutcomesCharts({ data }: { data: IitOutcomesData }) {
             Where Illinois Tech graduates land
           </h2>
           <p className="mt-4 text-slate-600">
-            {data.classYear} &middot; Advanced-degree (Graduate College) outcomes, Illinois Tech Career
-            Services.{' '}
+            {data.classYear} &middot; Advanced-degree (Graduate College) outcomes, Illinois Tech
+            Career Services.{' '}
             <a
               href={data.sourceUrl}
               target="_blank"
@@ -160,99 +53,81 @@ export default function OutcomesCharts({ data }: { data: IitOutcomesData }) {
           {data.sourceNote && <p className="mt-2 text-xs text-slate-400">{data.sourceNote}</p>}
         </motion.div>
 
-        <div
-          className="mx-auto mt-10 flex flex-wrap justify-center gap-2"
-          role="tablist"
-          aria-label="Outcome metric"
-        >
-          {(Object.keys(metricLabels) as MetricKey[]).map((key) => (
-            <button
-              key={key}
-              role="tab"
-              aria-selected={metric === key}
-              onClick={() => setMetric(key)}
-              className={`rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${metric === key
-                ? 'bg-edept-dark text-white shadow-card'
-                : 'bg-edept-light-gray text-slate-600 hover:bg-edept-light-blue/60'
-                }`}
-            >
-              {metricLabels[key]}
-            </button>
-          ))}
-        </div>
-
         <motion.div
-          key={metric}
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35 }}
-          className="mx-auto mt-10 max-w-3xl rounded-3xl border border-edept-light-gray p-6 shadow-card sm:p-10"
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          variants={fadeUp}
+          className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-6 lg:grid-cols-[1.3fr_1fr]"
         >
-          {metric === 'employment' && (
-            <div className="h-[460px] sm:h-[520px]">
-              <Doughnut data={employmentChart} options={commonOptions} />
-            </div>
-          )}
+          {/* Employment status — proportional "runway strip", no chart library */}
+          <div className="rounded-3xl border border-edept-light-gray p-6 shadow-card sm:p-10">
+            <p className="text-sm font-semibold uppercase tracking-widest text-slate-500">
+              Employment status
+            </p>
 
-          {metric === 'salary' &&
-            (data.salarySummary ? (
-              <div className="grid grid-cols-1 gap-6 py-6 text-center sm:grid-cols-2">
-                <div>
-                  <p className="text-sm font-semibold uppercase tracking-widest text-slate-500">
-                    Median starting salary
-                  </p>
-                  <p className="mt-3 font-heading text-5xl text-edept-dark">
-                    {currencyFmt.format(data.salarySummary.median)}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-sm font-semibold uppercase tracking-widest text-slate-500">
-                    Mean starting salary
-                  </p>
-                  <p className="mt-3 font-heading text-5xl text-edept-orange">
+            {headline && (
+              <p className="mt-3 font-heading text-6xl text-edept-dark">
+                {headline.percent}%
+                <span className="ml-2 align-middle text-lg font-normal text-slate-500">
+                  {headline.status.toLowerCase()}
+                </span>
+              </p>
+            )}
+
+            <div className="mt-8 flex h-4 w-full overflow-hidden rounded-full bg-edept-light-gray">
+              {employment.map((e, i) => (
+                <motion.div
+                  key={e.status}
+                  initial={{ width: 0 }}
+                  whileInView={{ width: `${(e.percent / total) * 100}%` }}
+                  viewport={viewportOnce}
+                  transition={{ duration: 0.8, delay: i * 0.15, ease: 'easeOut' }}
+                  style={{ backgroundColor: BAR_PALETTE[i % BAR_PALETTE.length] }}
+                />
+              ))}
+            </div>
+
+            <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+              {employment.map((e, i) => (
+                <li key={e.status} className="flex items-center gap-2 text-sm text-slate-600">
+                  <span
+                    className="h-2.5 w-2.5 shrink-0 rounded-full"
+                    style={{ backgroundColor: BAR_PALETTE[i % BAR_PALETTE.length] }}
+                  />
+                  {e.status} <span className="font-semibold text-edept-dark">{e.percent}%</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Salary — dark panel, no chart */}
+          <div className="rounded-3xl bg-edept-dark p-6 text-white shadow-card sm:p-10">
+            {data.salarySummary ? (
+              <>
+                <p className="text-sm font-semibold uppercase tracking-widest text-edept-light-blue">
+                  Starting salary
+                </p>
+                <p className="mt-3 font-heading text-5xl">
+                  {currencyFmt.format(data.salarySummary.median)}
+                </p>
+                <p className="mt-1 text-sm text-edept-light-blue">Median</p>
+
+                <div className="mt-6 border-t border-white/15 pt-6">
+                  <p className="font-heading text-3xl text-edept-orange">
                     {currencyFmt.format(data.salarySummary.mean)}
                   </p>
+                  <p className="mt-1 text-sm text-edept-light-blue">Mean</p>
                 </div>
-                <p className="col-span-full text-xs text-slate-400">{data.salarySummary.note}</p>
-              </div>
+
+                <p className="mt-6 text-xs text-white/60">{data.salarySummary.note}</p>
+              </>
             ) : (
-              <p className="py-16 text-center text-sm text-slate-500">
+              <p className="py-16 text-center text-sm text-white/70">
                 Salary data not available.
               </p>
-            ))}
-
-          {metric === 'employers' && (
-            <div>
-              <ol className="grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2">
-                {data.topEmployers.map((employer, idx) => (
-                  <li
-                    key={employer}
-                    className="flex items-center gap-3 border-b border-edept-light-gray py-2 text-base text-slate-700"
-                  >
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-edept-light-blue text-xs font-bold text-edept-dark">
-                      {idx + 1}
-                    </span>
-                    {employer}
-                  </li>
-                ))}
-              </ol>
-              {data.topEmployersNote && (
-                <p className="mt-4 text-xs text-slate-400">{data.topEmployersNote}</p>
-              )}
-            </div>
-          )}
-
-          {metric === 'countries' && (
-            <div>
-              <div className="h-[340px] sm:h-[380px]">
-                <Bar data={countriesChart} options={verticalBarOptions} />
-              </div>
-              <p className="mt-4 text-xs text-slate-400">
-                Countries below 0.2% share are grouped as &ldquo;Other&rdquo; in the source data
-                and omitted from this chart for readability.
-              </p>
-            </div>
-          )}
+            )}
+          </div>
         </motion.div>
       </div>
     </section>

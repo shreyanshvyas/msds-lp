@@ -1,4 +1,5 @@
 import edeptLogo from '@/assets/edept2.png';
+import { Mail, Phone } from 'lucide-react';
 
 
 export default function Footer() {
@@ -13,8 +14,7 @@ export default function Footer() {
             loading="lazy"
           />
          <p className="mt-4 max-w-xs text-base leading-8">
-            Domestic Delivery, Global Competence. M.S. Data Science delivered
-            with Mahindra University and Illinois Institute of Technology.
+            edept designs and delivers global hybrid Master’s pathways in partnership with leading universities..
           </p>
         </div>
 
@@ -42,9 +42,10 @@ export default function Footer() {
         <div>
           <p className="text-sm font-semibold uppercase tracking-widest text-white/50">Contact</p>
           {/* TODO: replace with verified admissions contact details from the brochure. */}
-          <ul className="mt-3 space-y-2 text-sm">
-            <li>TODO: admissions email</li>
-            <li>TODO: admissions phone number</li>
+          <ul className="mt-3 space-y-2 text-sm flex flex-col ">
+            <li className='flex items-center'> <Phone className=" mr-2 h-4" />Chanchal: 9359282433</li>
+            
+           <a href="mailto:admissions@edept.co"> <li className='flex items-center'> <Mail className=" mr-2 h-4" />admissions@edept.co</li></a>
           </ul>
         </div>
       </div>

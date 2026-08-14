@@ -32,7 +32,7 @@ export default function AdmissionJourney({ onApplyClick }: { onApplyClick: () =>
           <h2 className="mt-3 text-3xl sm:text-4xl">Seven steps, fully guided</h2>
           <p className="mt-4 text-lg text-white/75">
             edept manages a structured, transparent admission and transition process in collaboration
-            with Illinois Institute of Technology and Mahindra University. Click any step to see the
+            with Illinois Tech and Mahindra University. <br /> Click any step to see the
             details.
           </p>
         </motion.div>
@@ -65,7 +65,7 @@ export default function AdmissionJourney({ onApplyClick }: { onApplyClick: () =>
                             ? 'border-edept-orange bg-edept-orange text-white'
                             : isPast
                               ? 'border-edept-orange/70 bg-edept-orange/20 text-edept-orange'
-                              : 'border-white/25 bg-transparent text-white/60'
+                              : 'border-white/25 bg-white/80 text-edept-dark'
                         }`}
                       >
                         {isPast ? <Check size={18} aria-hidden="true" /> : String(item.step).padStart(2, '0')}

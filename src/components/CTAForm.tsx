@@ -1,225 +1,431 @@
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { motion } from 'framer-motion';
-import { leadSchema, type LeadFormValues, countryOptions, intakeOptions } from '@/lib/validations';
-import { trackEvent } from '@/lib/analytics';
+"use client";
 
-const MIN_FILL_TIME_MS = 3000; // best-effort bot heuristic — see lib/validations.ts
+import { useEffect, useState } from "react";
 
-function getUtmParams() {
-  if (typeof window === 'undefined') return {};
-  const params = new URLSearchParams(window.location.search);
-  return {
-    utmSource: params.get('utm_source') || undefined,
-    utmMedium: params.get('utm_medium') || undefined,
-    utmCampaign: params.get('utm_campaign') || undefined,
-  };
-}
+type FormData = {
+  first_name: string;
+  last_name: string;
+  email: string;
+  city: string;
+};
 
-const formOpenedAt = Date.now();
+type HiddenField = {
+  name: string;
+  value: string;
+};
 
-export default function CTAForm({ onSuccess }: { onSuccess?: () => void }) {
-  const [submitState, setSubmitState] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
-  const [serverError, setServerError] = useState<string | null>(null);
+const hiddenFields: HiddenField[] = [
+  {
+    name: "lead_source",
+    value: "Landing Page",
+  },
+  {
+    name: "program",
+    value: "Master of Applied Science in Data Science",
+  },
+  {
+    name: "form_name",
+    value: "MSDS Form1",
+  },
+  {
+    name: "university",
+    value: "Mahindra University",
+  },
+];
 
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm<LeadFormValues>({
-    resolver: zodResolver(leadSchema),
-    defaultValues: { companyWebsite: '', message: '', formOpenedAt },
+export default function CTAForm() {
+  const [formData, setFormData] = useState<FormData>({
+    first_name: "",
+    last_name: "",
+    email: "",
+    city: "",
   });
 
-  const onSubmit = async (values: LeadFormValues) => {
-    setSubmitState('submitting');
-    setServerError(null);
+  // OTP state
+  const [phone, setPhone] = useState("+91");
+  const [otp, setOtp] = useState("");
+  const [generatedOtp, setGeneratedOtp] = useState<string | null>(null);
+  const [otpExpiry, setOtpExpiry] = useState<number>(0);
+  const [otpVerified, setOtpVerified] = useState(false);
+  const [showOtp, setShowOtp] = useState(false);
+  const [cooldown, setCooldown] = useState(0);
 
-    // Honeypot or too-fast submission — silently "succeed" without sending,
-    // so bots don't learn to work around the check.
-    if (values.companyWebsite || Date.now() - values.formOpenedAt < MIN_FILL_TIME_MS) {
-      setSubmitState('success');
-      reset();
-      onSuccess?.();
+  // Hidden fields + UTM parameters
+  const [mergedHiddenFields, setMergedHiddenFields] =
+    useState<HiddenField[]>(hiddenFields);
+
+  // Cooldown countdown
+  useEffect(() => {
+    if (cooldown <= 0) return;
+
+    const timer = setInterval(() => {
+      setCooldown((current) => (current > 0 ? current - 1 : 0));
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [cooldown]);
+
+  // Merge UTM parameters into hidden fields
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+
+    const utmFields: HiddenField[] = [
+      {
+        name: "utm_source",
+        value: params.get("utm_source") || "",
+      },
+      {
+        name: "utm_medium",
+        value: params.get("utm_medium") || "",
+      },
+      {
+        name: "utm_campaign",
+        value: params.get("utm_campaign") || "",
+      },
+      {
+        name: "utm_term",
+        value: params.get("utm_term") || "",
+      },
+      {
+        name: "utm_content",
+        value: params.get("utm_content") || "",
+      },
+    ];
+
+    setMergedHiddenFields([...hiddenFields, ...utmFields]);
+  }, []);
+
+  const handleChange = (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const { name, value } = event.target;
+
+    setFormData((current) => ({
+      ...current,
+      [name]: value,
+    }));
+  };
+
+  // Generate and send OTP
+  const handleSendOtp = async () => {
+    if (!/^\+91\d{10}$/.test(phone)) {
+      alert("Please enter a valid +91 followed by 10 digits.");
       return;
     }
 
-    const webhookUrl = import.meta.env.VITE_LEAD_WEBHOOK_URL as string | undefined;
+    if (cooldown > 0) {
+      alert(`Please wait ${cooldown} seconds before resending.`);
+      return;
+    }
 
-    const payload = {
-      ...values,
-      ...getUtmParams(),
-      program: 'MS Data Science (edept x Mahindra University x Illinois Tech)',
-      submittedAt: new Date().toISOString(),
-    };
+    const newOtp = Math.floor(
+      100000 + Math.random() * 900000
+    ).toString();
+
+    const expiresAt = Date.now() + 5 * 60 * 1000;
+
+    setGeneratedOtp(newOtp);
+    setOtpExpiry(expiresAt);
+    setOtpVerified(false);
+    setCooldown(30);
+
+    const message = `Dear user,
+Your OTP for verification is ${newOtp}.
+Please do not share this with anyone.
+- B EDEPT`;
+
+    const params = new URLSearchParams({
+      user: "Edept_sms",
+      pass: "123456",
+      sender: "BEDEPT",
+      phone,
+      text: message,
+      priority: "ndnd",
+      stype: "normal",
+    });
 
     try {
-      if (!webhookUrl) {
-        // No webhook configured — log locally so the lead isn't silently lost
-        // during development. Set VITE_LEAD_WEBHOOK_URL before deploying.
-        console.info('Lead captured (no VITE_LEAD_WEBHOOK_URL configured):', payload);
-      } else {
-        const res = await fetch(webhookUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        });
-        if (!res.ok) throw new Error(`Webhook responded with status ${res.status}`);
-      }
-
-      trackEvent('generate_lead', { form_name: 'msds_iitc_mu_cta' });
-      setSubmitState('success');
-      reset();
-      onSuccess?.();
-    } catch (err) {
-      setSubmitState('error');
-      setServerError(
-        err instanceof Error
-          ? `Something went wrong sending your details (${err.message}). Please try again.`
-          : 'Something went wrong. Please try again.',
+      await fetch(
+        `http://bhashsms.com/api/sendmsg.php?${params.toString()}`,
+        {
+          method: "GET",
+          mode: "no-cors",
+        }
       );
+
+      setShowOtp(true);
+      alert("OTP sent on your mobile, please check.");
+    } catch (error) {
+      console.error("SMS send error:", error);
+      alert("Failed to send OTP. Please try again.");
     }
   };
 
-  if (submitState === 'success') {
-    return (
-      <motion.div
-        initial={{ opacity: 0, scale: 0.96 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="rounded-2xl bg-edept-light-blue/40 p-8 text-center"
-        role="status"
-      >
-        <h3 className="text-xl text-edept-dark">You&apos;re on the list!</h3>
-        <p className="mt-2 text-base text-slate-600">
-          Thanks for your interest in the M.S. Data Science program. An edept
-          admissions counselor will reach out shortly.
-        </p>
-      </motion.div>
-    );
-  }
+  // Verify OTP
+  const verifyOtp = () => {
+    if (!generatedOtp) {
+      alert("Please request OTP first.");
+      return;
+    }
+
+    if (Date.now() > otpExpiry) {
+      alert("OTP expired. Please request a new one.");
+      setGeneratedOtp(null);
+      setShowOtp(false);
+      console.log(otpVerified)
+      setOtp("");
+      return;
+    }
+
+    if (otp.trim() === generatedOtp) {
+      setOtpVerified(true);
+      setGeneratedOtp(null);
+      setShowOtp(false);
+      setOtp("");
+      alert("OTP verified successfully!");
+      console.log(otpVerified)
+      return;
+    }
+
+    setOtpVerified(false);
+    alert("Invalid OTP. Please try again.");
+  };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-      {/* Honeypot — hidden from real users via off-screen positioning, not display:none (some bots skip those). */}
-      <div className="absolute -left-[9999px] top-auto h-0 w-0 overflow-hidden" aria-hidden="true">
-        <label htmlFor="companyWebsite">Leave this field empty</label>
-        <input id="companyWebsite" tabIndex={-1} autoComplete="off" {...register('companyWebsite')} />
-      </div>
-
-      <input type="hidden" {...register('formOpenedAt', { valueAsNumber: true })} value={formOpenedAt} />
-
-      <div>
-        <label htmlFor="name" className="mb-1 block text-sm font-medium text-slate-700">
-          Full name
-        </label>
+    <form
+      method="post"
+      action="https://align-together-edept.odoo.com/webform/submit/pgdm-slrt"
+      className=" w-full max-w-md rounded-2xl bg-white py-2"
+    >
+      {/* Hidden Fields */}
+      {mergedHiddenFields.map((field) => (
         <input
-          id="name"
+          key={field.name}
+          type="hidden"
+          name={field.name}
+          value={field.value}
+        />
+      ))}
+
+
+      <div className="space-y-4">
+        {/* First + Last Name */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label className="mb-1 block text-sm font-medium text-gray-700">
+              First Name
+            </label>
+
+            <input
+              type="text"
+              name="first_name"
+              placeholder="John"
+              value={formData.first_name}
+              required
+              onChange={handleChange}
+              className="w-full rounded-lg border border-gray-300 p-3 text-gray-700 outline-none focus:ring-2 focus:ring-[#2f5ea8]"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1 block text-sm font-medium text-gray-700">
+              Last Name
+            </label>
+
+            <input
+              type="text"
+              name="last_name"
+              placeholder="Doe"
+              value={formData.last_name}
+              required
+              onChange={handleChange}
+              className="w-full rounded-lg border border-gray-300 p-3 text-gray-700 outline-none focus:ring-2 focus:ring-[#2f5ea8]"
+            />
+          </div>
+        </div>
+
+        {/* Phone */}
+       {/* Phone */}
+<div>
+  <label className="mb-1 block text-sm font-medium text-gray-700">
+    Phone
+  </label>
+
+  <div className="relative">
+    <input
+      type="tel"
+      name="phone"
+      value={phone}
+      onChange={(event) => {
+        const value = event.target.value;
+
+        if (value.startsWith("+91")) {
+          setPhone(value);
+        } else {
+          setPhone("+91");
+        }
+
+        setOtpVerified(false);
+      }}
+      placeholder="Enter phone number"
+      className="
+        w-full
+        rounded-md
+        border border-gray-300
+        p-3
+        pr-32
+        text-gray-700
+        outline-none
+        focus:ring-2
+        focus:ring-[#2f5ea8]
+      "
+    />
+
+    <button
+      type="button"
+      onClick={() => {
+        setShowOtp(true);
+        handleSendOtp();
+      }}
+      disabled={cooldown > 0 || otpVerified}
+      className="
+        absolute
+        right-0
+        top-0
+        h-full
+        rounded-r-md
+        border-l border-gray-300
+        px-3
+        text-sm
+        font-medium
+        text-[#12539F]
+        transition-colors
+        hover:bg-gray-50
+        disabled:cursor-not-allowed
+        disabled:text-gray-400
+      "
+    >
+      {otpVerified
+        ? "Verified"
+        : cooldown > 0
+          ? `Resend ${cooldown}s`
+          : "Verify"}
+    </button>
+  </div>
+</div>
+
+  {/* OTP */}
+  {showOtp && (
+    <div>
+      <label className="mb-1 block text-sm font-medium text-gray-700">
+        Enter OTP
+      </label>
+
+      <div className="relative">
+        <input
           type="text"
-          className="w-full rounded-xl border border-edept-light-gray px-4 py-3 text-base focus:border-edept-dark focus:outline-none focus:ring-2 focus:ring-edept-dark/20"
-          {...register('name')}
+          inputMode="numeric"
+          maxLength={6}
+          value={otp}
+          onChange={(event) => setOtp(event.target.value)}
+          placeholder="Enter 6-digit OTP"
+          className="
+            w-full
+            rounded-md
+            border border-gray-300
+            p-3
+            pr-28
+            text-gray-700
+            outline-none
+            focus:ring-2
+            focus:ring-[#2f5ea8]
+          "
         />
-        {errors.name && <p className="mt-1 text-sm text-edept-red">{errors.name.message}</p>}
-      </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+        <button
+          type="button"
+          onClick={verifyOtp}
+          className="
+            absolute
+            right-0
+            top-0
+            h-full
+            rounded-r-md
+            border-l border-gray-300
+            px-3
+            text-sm
+            font-medium
+            text-[#12539F]
+            transition-colors
+            hover:bg-gray-50
+          "
+        >
+          Verify OTP
+        </button>
+      </div>
+    </div>
+  )}
+
+
+        {/* Email */}
         <div>
-          <label htmlFor="email" className="mb-1 block text-sm font-medium text-slate-700">
-            Email
+          <label className="mb-1 block text-sm font-medium text-gray-700">
+            Email Address
           </label>
+
           <input
-            id="email"
             type="email"
-            className="w-full rounded-xl border border-edept-light-gray px-4 py-3 text-base focus:border-edept-dark focus:outline-none focus:ring-2 focus:ring-edept-dark/20"
-            {...register('email')}
+            name="email"
+            placeholder="john.doe@email.com"
+            value={formData.email}
+            required
+            onChange={handleChange}
+            className="w-full rounded-lg border border-gray-300 p-3 text-gray-700 outline-none focus:ring-2 focus:ring-[#2f5ea8]"
           />
-          {errors.email && <p className="mt-1 text-sm text-edept-red">{errors.email.message}</p>}
         </div>
+
+        {/* City */}
         <div>
-          <label htmlFor="phone" className="mb-1 block text-sm font-medium text-slate-700">
-            Phone
+          <label className="mb-1 block text-sm font-medium text-gray-700">
+            City
           </label>
+
           <input
-            id="phone"
-            type="tel"
-            className="w-full rounded-xl border border-edept-light-gray px-4 py-3 text-base focus:border-edept-dark focus:outline-none focus:ring-2 focus:ring-edept-dark/20"
-            {...register('phone')}
+            type="text"
+            name="city"
+            placeholder="Mumbai"
+            value={formData.city}
+            required
+            onChange={handleChange}
+            className="w-full rounded-lg border border-gray-300 p-3 text-gray-700 outline-none focus:ring-2 focus:ring-[#2f5ea8]"
           />
-          {errors.phone && <p className="mt-1 text-sm text-edept-red">{errors.phone.message}</p>}
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label htmlFor="country" className="mb-1 block text-sm font-medium text-slate-700">
-            Country of residence
-          </label>
-          <select
-            id="country"
-            className="w-full rounded-xl border border-edept-light-gray bg-white px-4 py-3 text-base focus:border-edept-dark focus:outline-none focus:ring-2 focus:ring-edept-dark/20"
-            defaultValue=""
-            {...register('country')}
-          >
-            <option value="" disabled>
-              Select a country
-            </option>
-            {countryOptions.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </select>
-          {errors.country && <p className="mt-1 text-sm text-edept-red">{errors.country.message}</p>}
-        </div>
-        <div>
-          <label htmlFor="intake" className="mb-1 block text-sm font-medium text-slate-700">
-            Preferred intake
-          </label>
-          <select
-            id="intake"
-            className="w-full rounded-xl border border-edept-light-gray bg-white px-4 py-3 text-base focus:border-edept-dark focus:outline-none focus:ring-2 focus:ring-edept-dark/20"
-            defaultValue=""
-            {...register('intake')}
-          >
-            <option value="" disabled>
-              Select an intake
-            </option>
-            {intakeOptions.map((i) => (
-              <option key={i} value={i}>
-                {i}
-              </option>
-            ))}
-          </select>
-          {errors.intake && <p className="mt-1 text-sm text-edept-red">{errors.intake.message}</p>}
-        </div>
-      </div>
-
-      <div>
-        <label htmlFor="message" className="mb-1 block text-sm font-medium text-slate-700">
-          Anything you&apos;d like us to know? (optional)
-        </label>
-        <textarea
-          id="message"
-          rows={3}
-          className="w-full rounded-xl border border-edept-light-gray px-4 py-3 text-base focus:border-edept-dark focus:outline-none focus:ring-2 focus:ring-edept-dark/20"
-          {...register('message')}
-        />
-      </div>
-
-      {serverError && <p className="text-sm text-edept-red">{serverError}</p>}
-
-      <button
-        type="submit"
-        disabled={submitState === 'submitting'}
-        className="w-full rounded-xl bg-edept-orange px-6 py-3.5 text-base font-semibold text-white shadow-card transition-transform hover:scale-[1.01] disabled:cursor-not-allowed disabled:opacity-70"
-      >
-        {submitState === 'submitting' ? 'Submitting…' : 'Request a Callback'}
-      </button>
-
-      <p className="text-center text-xs text-slate-400">
-        By submitting, you agree to be contacted by edept about this program.
-      </p>
+{/* Submit */}
+<button
+  type="submit"
+  id="submit"
+  disabled={!otpVerified}
+  className={`
+    mb-2
+    mt-5
+    w-full
+    rounded-xl
+    py-3
+    text-lg
+    font-semibold
+    text-black
+    transition-colors
+    ${
+      otpVerified
+        ? "cursor-pointer bg-[#EDA12E] hover:bg-[#d99126]"
+        : "cursor-not-allowed bg-gray-400 opacity-60"
+    }
+  `}
+>
+  Submit
+</button>
     </form>
   );
 }

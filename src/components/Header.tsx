@@ -23,11 +23,11 @@ export default function Header({ onApplyClick }: { onApplyClick: () => void }) {
   return (
     <header
       className={clsx(
-        'fixed inset-x-0 top-0 z-50 transition-all duration-300',
-        scrolled ? 'bg-white/95 shadow-card backdrop-blur' : 'bg-transparent',
+        'fixed inset-x-0 top-0 z-50 transition-all duration-300 bg-white/95',
+        scrolled ? 'shadow-card backdrop-blur' : '',
       )}
     >
-      <div className="container-content flex items-center justify-between px-6 py-4 lg:px-16">
+      <div className="container-content flex items-center justify-between px-6 py-3 lg:px-16">
         <a href="#top" className="flex items-center gap-2" aria-label="edept home">
          <img src={edept} alt="edept logo" className="h-12"></img>
           {/* <span
@@ -46,8 +46,7 @@ export default function Header({ onApplyClick }: { onApplyClick: () => void }) {
               key={item.href}
               href={item.href}
               className={clsx(
-                'text-lg font-medium transition-colors hover:text-edept-orange',
-                scrolled ? 'text-slate-700' : 'text-white/90',
+                'text-lg font-medium transition-colors hover:text-edept-orange text-slate-700',
               )}
             >
               {item.label}
@@ -58,9 +57,9 @@ export default function Header({ onApplyClick }: { onApplyClick: () => void }) {
         <button
           type="button"
           onClick={onApplyClick}
-          className="rounded-full bg-edept-orange px-5 py-2.5 text-lg font-semibold text-white shadow-card transition-transform hover:scale-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-edept-orange focus-visible:ring-offset-2"
+          className="rounded-full bg-edept-orange px-4 py-2 text-base font-semibold text-white shadow-card transition-transform hover:scale-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-edept-orange focus-visible:ring-offset-2"
         >
-          Request Info
+          Apply Now
         </button>
       </div>
     </header>

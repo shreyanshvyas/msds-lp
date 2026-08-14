@@ -82,25 +82,24 @@ function TrackCard({
       <p className="mt-1 text-base text-slate-500">{subtitle}</p>
 
       <ul className="mt-6 space-y-3">
-        {modules.map((m) => (
-          <li key={m} className="flex gap-2 text-base text-slate-600">
-            <span
-              className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${accent === 'india' ? 'bg-flag-in-saffron' : 'bg-flag-us-navy'
-                }`}
-            />
-            <span>{m}</span>
-          </li>
-        ))}
-      </ul>
-
-      <button
-        type="button"
-        onClick={onApplyClick}
-        className={`mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-card transition-transform hover:scale-[1.02] ${buttonClass}`}
-      >
-        Get program details
-        <ArrowRight size={16} aria-hidden="true" />
-      </button>
+  {modules.map((m, index) => (
+    <li
+      key={m}
+      className={`flex items-center gap-2 text-base text-slate-600 ${
+        index === modules.length - 1 ? "font-bold text-slate-900" : ""
+      }`}
+    >
+      <span
+        className={`mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full ${
+          accent === "india"
+            ? "bg-flag-in-saffron"
+            : "bg-flag-us-navy"
+        }`}
+      />
+      <span>{m}</span>
+    </li>
+  ))}
+</ul>
     </motion.div>
   );
 }
@@ -114,7 +113,7 @@ export default function CurriculumOverview({ onApplyClick }: { onApplyClick: () 
           whileInView="visible"
           viewport={viewportOnce}
           variants={fadeUp}
-          className="mx-auto max-w-2xl text-center"
+          className="mx-auto max-w-3xl text-center"
         >
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-edept-orange">
             Curriculum overview
@@ -145,7 +144,7 @@ export default function CurriculumOverview({ onApplyClick }: { onApplyClick: () 
           />
           <TrackCard
             flag={usaFlag}
-            countryLabel="United States"
+            countryLabel="USA"
             eyebrow="USA Track"
             institution={program.curriculum.usaTrack.institution}
             subtitle={program.curriculum.usaTrack.subtitle}
@@ -154,6 +153,32 @@ export default function CurriculumOverview({ onApplyClick }: { onApplyClick: () 
             onApplyClick={onApplyClick}
           />
         </motion.div>
+        
+    <button
+  type="button"
+  onClick={onApplyClick}
+  className="
+    mx-auto
+    mt-8
+    flex
+    w-fit
+    items-center
+    gap-2
+    rounded-full
+    px-6
+    py-3
+    text-md
+    font-semibold
+    text-white
+    bg-edept-dark
+    shadow-card
+    transition-transform
+    hover:scale-[1.02]
+  "
+>
+  Get program details
+  <ArrowRight size={16} aria-hidden="true" />
+</button>
       </div>
     </section>
   );

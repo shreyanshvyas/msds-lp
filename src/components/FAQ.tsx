@@ -8,7 +8,7 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faqs" className="section-padding bg-white">
+    <section id="faqs" className="py-12 bg-white">
       <div className="container-content max-w-3xl">
         <motion.div
           initial="hidden"

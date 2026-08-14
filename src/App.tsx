@@ -15,6 +15,8 @@ import StickyApplyBar from './components/StickyApplyBar';
 import LeadModal from './components/LeadModal';
 import Analytics from './components/Analytics';
 import { outcomesData } from './lib/iit-outcomes';
+import Banner from './components/Banner';
+import WhyChicago from './components/WhyChicago';
 
 export default function App() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -27,13 +29,15 @@ export default function App() {
       <main>
         <Hero onApplyClick={openModal} />
         <StatsRankings />
+        <Banner />
         <USPGrid />
         <ProgramOverview />
         <CurriculumOverview onApplyClick={openModal} />
+        <WhyChicago onApplyClick={openModal} />
         <AdmissionJourney onApplyClick={openModal} />
         <OutcomesCharts data={outcomesData} />
-        {/* <ImageGallery /> */}
-        <CompanyLogos />
+        <CompanyLogos />        
+        <ImageGallery />
         <FAQ />
       </main>
       <Footer />

@@ -28,15 +28,15 @@ export default function ProgramOverview() {
             Program overview
           </p>
           <h2 className="mt-3 text-3xl text-edept-dark sm:text-4xl">
-            A joint degree pathway, not a franchise
+            A joint degree global pathway
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-slate-600">
             This M.S. in Data Science is delivered by edept alongside Mahindra
-            University and Illinois Institute of Technology, Chicago. You
+            University and Illinois Tech, Chicago. You
             begin with {program.structure[0].duration} of foundational and
             applied coursework at Mahindra University, then transition to the
             on-campus phase at Illinois Tech for advanced coursework and your
-            capstone project — graduating with a single, STEM-designated U.S.
+            capstone project - graduating with a single, STEM-designated U.S.
             degree.
           </p>
 
