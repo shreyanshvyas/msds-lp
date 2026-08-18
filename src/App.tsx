@@ -17,6 +17,7 @@ import Analytics from './components/Analytics';
 import { outcomesData } from './lib/iit-outcomes';
 import Banner from './components/Banner';
 import WhyChicago from './components/WhyChicago';
+import StatsStrip from './components/Stats';
 
 export default function App() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -33,6 +34,7 @@ export default function App() {
         <USPGrid />
         <ProgramOverview />
         <CurriculumOverview  />
+        <StatsStrip />
         <WhyChicago onApplyClick={openModal} />
         <AdmissionJourney onApplyClick={openModal} />
         <OutcomesCharts data={outcomesData} />

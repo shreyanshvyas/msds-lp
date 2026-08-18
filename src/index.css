@@ -1,3 +1,8 @@
+@import '@fontsource/playfair-display/400.css';
+@import '@fontsource/playfair-display/500.css';
+@import '@fontsource/playfair-display/600.css';
+@import '@fontsource/playfair-display/700.css';
+
 @import '@fontsource/manrope/700.css';
 @import '@fontsource/manrope/800.css';
 
@@ -8,7 +13,6 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -41,15 +45,17 @@
    * over-bold. Secondary headings default to the body font at a normal/
    * semibold weight instead — see components for explicit font-semibold use.
    */
-  h1,
-  h2 {
-    @apply font-heading tracking-tight;
-  }
+h1,
+h2 {
+  font-family: "Playfair Display", serif;
+  @apply tracking-tight;
+}
 
-  h3,
-  h4 {
-    @apply font-body font-semibold tracking-tight text-slate-900;
-  }
+h3,
+h4 {
+  font-family: "Playfair Display", serif;
+  @apply font-semibold tracking-tight text-slate-900;
+}
 }
 
 @layer utilities {

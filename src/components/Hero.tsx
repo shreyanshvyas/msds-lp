@@ -108,24 +108,9 @@ export default function Hero({
           a U.S. STEM degree with OPT from <br className="hidden md:flex" />Illinois Tech,
           at up to{" "}
           <span className="mr-1 rounded-md bg-[#FBE8C8] px-1.5 py-0.5 text-black">
-            ≈33% lower
+            ≈30% lower
           </span>
           all-in cost.
-        </motion.p>
-        <motion.p
-          variants={fadeUp}
-          className="
-            mt-4
-            max-w-2xl
-            text-balance
-            text-lg
-            text-white/85
-            sm:text-xl
-          "
-        >
-          <span className="mr-1.5 rounded-md bg-[#FBE8C8] px-1.5  py-0.5 text-black">
-            85-90% 
-          </span>Visa Acceptance rate at Illinois Tech.
         </motion.p>
 
 
@@ -197,13 +182,13 @@ export default function Hero({
            <img
             src={edept}
             alt="Mahindra University logo"
-            className="h-9 rounded-md "
+            className="h-8 rounded-md "
           />  
 
           <img
             src={iitc}
             alt="Illinois Tech logo"
-            className="h-12 rounded-md p-2.5"
+            className="h-11 rounded-md p-2.5"
           /> 
 
           <img

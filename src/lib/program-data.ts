@@ -119,38 +119,22 @@ export const program = {
   usps: [
     {
       title: 'Best value, without the price tag of a full overseas degree',
-      description:
-        'You pay U.S.A costs only during the Illinois Tech, Chicago phase - studying in India first significantly reduces total tuition and living expenses versus a standalone U.S.A master\u2019s.',
-      icon: 'piggy-bank',
-    },
-    {
-      title: 'Backed by U.S.A News & World Report rankings',
-      description:
-        'Illinois Tech ranks #1 in Illinois and #22 in the U.S.A for best salaries of graduates, #30 Best Value School, #94 in Best Graduate Schools for Computer Science, and #117 Best National University (U.S.A News & World Report, 2025).',
-      icon: 'award',
+       icon: 'piggy-bank',
     },
     {
       title: 'Placement support in India & the USA',
-      description:
-        'Career support and employer exposure are built into the program, with pathways spanning both Indian and U.S.A employers - though, as with any program, placements are not guaranteed.',
-      icon: 'briefcase',
+    icon: 'briefcase',
     },
     {
       title: 'No GRE required',
-      description:
-        'Admission is based on your bachelor\u2019s degree, quantitative background, and programming knowledge - no GRE score required.',
       icon: 'check-circle',
     },
     {
       title: 'STEM OPT: up to 36 months',
-      description:
-        'Graduates receive a STEM-designated MS in Data Science, qualifying for up to 36 months of Optional Practical Training (OPT) in the U.S.A',
       icon: 'languages',
     },
     {
       title: 'Guided visa & transition process',
-      description:
-        'edept provides complete guidance for visas, interviews, financial documentation, and relocation ahead of the U.S.A phase.',
       icon: 'plane',
     },
   ],
@@ -178,8 +162,7 @@ export const program = {
       { value: '#1', label: 'in Illinois for the best salaries of graduates' },
       { value: '#22', label: 'in U.S.A for the best salaries of graduates' },
       { value: '#91', label: 'Best Graduate Schools in Computer Science in the USA' },
-      { value: '1 of 5', label: 'STEM-based institutions' },
-      { value: 'Recognized', label: 'as an opportunity college and university' },
+      { value: '1 of 5', label: 'STEM-based institutions, Recognized as an opportunity college and university' },
     ],
   },
   careers: {

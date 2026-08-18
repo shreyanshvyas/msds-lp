@@ -36,7 +36,7 @@ const galleryImages = [
 const CampusGallery = () => {
   return (
    <section className="w-full bg-white px-4 ">
-  <div className="grid gap-2 grid-cols-4">
+  <div className="grid gap-2 grid-cols-2 md:grid-cols-4">
     {galleryImages.map((image, index) => (
       <div
         key={index}
