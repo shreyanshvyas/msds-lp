@@ -10,7 +10,7 @@ const chicagoImage =
 
 const WhyChicago = ({ onApplyClick }: WhyChicagoProps) => {
   return (
-    <section className="w-full overflow-hidden bg-[#F7F9FC] py-16 sm:py-20 lg:py-24">
+    <section className="w-full overflow-hidden bg-[#F7F9FC] py-16 ">
       <div className="container-content">
 
         {/* Section Header */}
@@ -25,7 +25,7 @@ const WhyChicago = ({ onApplyClick }: WhyChicagoProps) => {
             Your next chapter
           </p>
 
-          <h2 className="mt-3 text-3xl font-semibold leading-tight text-edept-dark sm:text-4xl lg:text-5xl">
+          <h2 className="mt-3 text-3xl leading-tight text-edept-dark sm:text-4xl lg:text-5xl">
             Why Chicago?
           </h2>
 

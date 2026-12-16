@@ -74,7 +74,6 @@ export default function StatsRankings() {
                 px-4
                 py-5
                 text-center
-                sm:border-r
                 sm:border-[#D5D9DF]
                 sm:border-r-2
               "
@@ -125,7 +124,7 @@ export default function StatsRankings() {
               </svg>
 
               <p className="text-base font-semibold text-[#111827] sm:text-lg lg:text-xl">
-                85–90% Visa Acceptance Rate
+                80-85% Visa Acceptance Rate
               </p>
             </motion.div>
           </motion.div>
@@ -136,7 +135,7 @@ export default function StatsRankings() {
       {/* =====================================================
           RANKINGS — DARK PREMIUM SECTION
       ====================================================== */}
-      <div className="relative isolate overflow-hidden bg-[#0B0C0F] py-16 sm:py-20 lg:py-24">
+      <div className="relative isolate overflow-hidden bg-[#0B0C0F] py-8">
 
         {/* =================================================
             LARGE ORANGE AMBIENT BLOB — TOP RIGHT
@@ -156,7 +155,7 @@ export default function StatsRankings() {
         />
 
         {/* Stronger inner glow */}
-        <div
+        {/* <div
           className="
             pointer-events-none
             absolute
@@ -168,12 +167,12 @@ export default function StatsRankings() {
             bg-[#EDA12E]/10
             blur-[70px]
           "
-        />
+        /> */}
 
         {/* =================================================
             SMALL ORANGE BLOB — BOTTOM LEFT
         ================================================== */}
-        <div
+        {/* <div
           className="
             pointer-events-none
             absolute
@@ -185,12 +184,12 @@ export default function StatsRankings() {
             bg-[#EDA12E]/[0.07]
             blur-[100px]
           "
-        />
+        /> */}
 
         {/* =================================================
             CURVED ORANGE OUTLINE
         ================================================== */}
-        <div
+        {/* <div
           className="
             pointer-events-none
             absolute
@@ -202,9 +201,9 @@ export default function StatsRankings() {
             border-[2px]
             border-[#EDA12E]/[0.10]
           "
-        />
+        /> */}
 
-        <div
+        {/* <div
           className="
             pointer-events-none
             absolute
@@ -216,12 +215,12 @@ export default function StatsRankings() {
             border
             border-[#EDA12E]/[0.06]
           "
-        />
+        /> */}
 
         {/* =================================================
             SUBTLE RADIAL DOT / GRID TEXTURE
         ================================================== */}
-        <div
+        {/* <div
           className="
             pointer-events-none
             absolute
@@ -237,12 +236,12 @@ export default function StatsRankings() {
             WebkitMaskImage:
               "linear-gradient(to bottom, black 0%, transparent 65%)",
           }}
-        />
+        /> */}
 
         {/* =================================================
             TOP EDGE ACCENT
         ================================================== */}
-        <div
+        {/* <div
           className="
             pointer-events-none
             absolute
@@ -256,81 +255,347 @@ export default function StatsRankings() {
             via-[#EDA12E]/30
             to-transparent
           "
-        />
+        /> */}
 
         {/* CONTENT */}
-        <div className="relative mx-auto max-w-6xl px-6 sm:px-10 lg:px-12">
+        <div className="relative mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
 
-          {/* Rankings */}
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOnce}
-            variants={staggerContainer}
+{/* =================================================
+    RANKINGS — EDITORIAL STYLE
+================================================= */}
+<motion.div
+  initial="hidden"
+  whileInView="visible"
+  viewport={viewportOnce}
+  variants={staggerContainer}
+  className="
+    grid
+    grid-cols-1
+    sm:grid-cols-3
+    divide-y
+    divide-white/[0.12]
+    sm:divide-x
+    sm:divide-y-0
+  "
+>
+  {/* =================================================
+{/* =================================================
+    COLUMN 1 — #1 + #22 / BEST SALARIES
+================================================= */}
+<motion.div
+  variants={fadeUp}
+  className="
+    flex
+    flex-col
+    items-center
+    justify-center
+    px-6
+    py-8
+    text-center
+    sm:px-8
+    sm:py-8
+    lg:px-8
+  "
+>
+  {/* #1 */}
+  <div className="flex flex-col items-center">
+    <p
+      className="
+        font-heading
+        text-4xl
+        leading-none
+        tracking-[-0.035em]
+        text-white
+        sm:text-[42px]
+        lg:text-[48px]
+      "
+    >
+      {program.rankings.items[0].value}
+    </p>
+
+    <p
+      className="
+        mt-2
+        text-[11px]
+        font-medium
+        leading-tight
+        text-white/55
+        sm:text-xs
+      "
+    >
+      in Illinois
+    </p>
+  </div>
+
+  {/* #22 */}
+  <div className="mt-7 flex flex-col items-center">
+    <p
+      className="
+        font-heading
+        text-4xl
+        leading-none
+        tracking-[-0.035em]
+        text-white
+        sm:text-[42px]
+        lg:text-[48px]
+      "
+    >
+      {program.rankings.items[1].value}
+    </p>
+
+    <p
+      className="
+        mt-2
+        text-[11px]
+        font-medium
+        leading-tight
+        text-white/55
+        sm:text-xs
+      "
+    >
+      in the U.S.
+    </p>
+  </div>
+
+  {/* Shared Ranking Title */}
+  <p
+    className="
+      mt-6
+      max-w-[280px]
+      text-sm
+      font-semibold
+      leading-snug
+      text-white
+      sm:text-[15px]
+    "
+  >
+    Best Salaries of Graduates
+  </p>
+
+  {/* Shared Source */}
+  <p
+    className="
+      mt-4
+      max-w-[280px]
+      text-[9px]
+      font-medium
+      uppercase
+      leading-relaxed
+      tracking-[0.18em]
+      text-white/35
+      sm:text-[10px]
+    "
+  >
+    {program.rankings.items[0].source} ({program.rankings.items[0].year})
+  </p>
+</motion.div>
+
+  {/* =================================================
+      COLUMN 2 — TOP 100
+  ================================================== */}
+<motion.div
+  variants={fadeUp}
+  className="
+    flex
+    min-h-[280px]
+    flex-col
+    items-center
+    justify-center
+    px-6
+    py-10
+    text-center
+    sm:min-h-0
+    sm:px-8
+    sm:py-8
+    lg:px-10
+  "
+>
+  {(() => {
+    const r = program.rankings.items[2];
+
+    return (
+      <>
+        {/* Top 100 */}
+        <p
+          className="
+            font-heading
+            text-5xl
+            leading-none
+            tracking-[-0.04em]
+            text-white
+            sm:text-[52px]
+            lg:text-[58px]
+          "
+        >
+          {r.value}
+        </p>
+
+        <p
+          className="
+            mt-2
+            text-[11px]
+            font-medium
+            leading-tight
+            text-white/55
+            sm:text-xs
+          "
+        >
+          in the United States
+        </p>
+
+        {/* #91 Nationwide */}
+        <p
+          className="
+            mt-6
+            font-heading
+            text-4xl
+            leading-none
+            tracking-[-0.035em]
+            text-white
+            sm:text-[42px]
+            lg:text-[48px]
+          "
+        >
+          #91
+        </p>
+
+        <p
+          className="
+            mt-2
+            text-[11px]
+            font-medium
+            leading-tight
+            text-white/55
+            sm:text-xs
+          "
+        >
+          nationwide
+        </p>
+
+        {/* Ranking title */}
+        <p
+          className="
+            mt-5
+            max-w-[280px]
+            text-sm
+            font-semibold
+            leading-snug
+            text-white
+            sm:text-[15px]
+          "
+        >
+          {r.label}
+        </p>
+
+        {/* Source */}
+        <p
+          className="
+            mt-4
+            max-w-[280px]
+            text-[9px]
+            font-medium
+            uppercase
+            leading-relaxed
+            tracking-[0.18em]
+            text-white/35
+            sm:text-[10px]
+          "
+        >
+          {r.source} ({r.year})
+        </p>
+      </>
+    );
+  })()}
+</motion.div>
+
+  {/* =================================================
+      COLUMN 3 — 1 OF 5
+  ================================================== */}
+  <motion.div
+    variants={fadeUp}
+    className="
+      flex
+      min-h-[280px]
+      flex-col
+      items-center
+      justify-center
+      px-6
+      py-10
+      text-center
+      sm:px-8
+      lg:px-10
+    "
+  >
+    {(() => {
+      const r = program.rankings.items[3];
+
+      return (
+        <>
+          {/* Ranking number */}
+          <p
             className="
-              grid
-              grid-cols-1
-              divide-y
-              divide-white/[0.18]
-              sm:grid-cols-4
-              sm:divide-x
-              sm:divide-y-0
+              font-heading
+              text-5xl
+              leading-none
+              tracking-[-0.04em]
+              text-white
+              sm:text-[52px]
+              lg:text-[58px]
             "
           >
-            {program.rankings.items.map((r) => (
-              <motion.div
-                key={r.label}
-                variants={fadeUp}
-                className="
-                  flex
-                  min-h-[140px]
-                  flex-col
-                  items-center
-                  justify-center
-                  px-6
-                  py-8
-                  text-center
-                  sm:min-h-[150px]
-                  lg:min-h-[165px]
-                "
-              >
-                {/* Ranking Number */}
-                <p
-                  className="
-                    font-heading
-                    text-4xl
-                    leading-none
-                    tracking-[-0.025em]
-                    text-white
-                    sm:text-5xl
-                    lg:text-[54px]
-                  "
-                >
-                  {r.value}
-                </p>
+            {r.value}
+          </p>
 
-                {/* Ranking Label */}
-                <p
-                  className="
-                    mt-3
-                    max-w-[320px]
-                    text-sm
-                    font-medium
-                    leading-snug
-                    text-white
-                    sm:text-[15px]
-                  "
-                >
-                  {r.label}
-                </p>
-              </motion.div>
-            ))}
-          </motion.div>
+          {/* Descriptor */}
+          <p
+            className="
+              mt-2
+              text-[11px]
+              font-medium
+              leading-tight
+              text-white/55
+              sm:text-xs
+            "
+          >
+            STEM-based institutions
+          </p>
+
+          {/* Ranking title */}
+          <p
+            className="
+              mt-5
+              max-w-[300px]
+              text-sm
+              font-semibold
+              leading-snug
+              text-white
+              sm:text-[15px]
+            "
+          >
+            {r.label}
+          </p>
 
           {/* Source */}
-          <p className="mt-10 text-center text-[10px] tracking-wide text-white/40">
-            *As per {program.rankings.source}
+          <p
+            className="
+              mt-4
+              max-w-[300px]
+              text-[9px]
+              font-medium
+              uppercase
+              leading-relaxed
+              tracking-[0.18em]
+              text-white/35
+              sm:text-[10px]
+            "
+          >
+            {r.source} ({r.year})
           </p>
+        </>
+      );
+    })()}
+  </motion.div>
+</motion.div>
 
         </div>
       </div>

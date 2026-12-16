@@ -31,12 +31,12 @@ export default function ProgramOverview() {
             A joint degree global pathway
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-slate-600">
-            This M.S. in Data Science is delivered by edept alongside Mahindra
-            University and Illinois Tech, Chicago. You
+            This M.A.S. in Data Science is delivered by edept alongside Mahindra
+            University and Illinois Tech. You
             begin with {program.structure[0].duration} of foundational and
             applied coursework at Mahindra University, then transition to the
             on-campus phase at Illinois Tech for advanced coursework and your
-            capstone project - graduating with a single, STEM-designated U.S.
+            capstone project—graduating with a single, STEM-designated U.S.
             degree.
           </p>
 

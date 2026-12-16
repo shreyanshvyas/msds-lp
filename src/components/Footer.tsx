@@ -14,7 +14,7 @@ export default function Footer() {
             loading="lazy"
           />
          <p className="mt-4 max-w-xs text-base leading-8">
-            edept designs and delivers global hybrid Master’s pathways in partnership with leading universities..
+            edept designs and delivers global hybrid Master’s pathways in partnership with leading universities.
           </p>
         </div>
 

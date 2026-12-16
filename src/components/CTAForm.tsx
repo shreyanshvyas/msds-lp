@@ -21,7 +21,7 @@ const hiddenFields: HiddenField[] = [
   },
   {
     name: "program",
-    value: "Master of Applied Science in Data Science",
+    value: "M.S in Data Science",
   },
   {
     name: "form_name",
@@ -29,7 +29,7 @@ const hiddenFields: HiddenField[] = [
   },
   {
     name: "university",
-    value: "Mahindra University",
+    value: "IIT Chicago X Mahindra University",
   },
 ];
 
@@ -194,7 +194,7 @@ Please do not share this with anyone.
   return (
     <form
       method="post"
-      action="https://align-together-edept.odoo.com/webform/submit/pgdm-slrt"
+      action="https://align-together-edept.odoo.com/webform/submit/mas-ds"
       className=" w-full max-w-md rounded-2xl bg-white py-2"
     >
       {/* Hidden Fields */}

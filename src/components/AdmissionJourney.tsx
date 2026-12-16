@@ -64,7 +64,7 @@ export default function AdmissionJourney({ onApplyClick }: { onApplyClick: () =>
                           isActive
                             ? 'border-edept-orange bg-edept-orange text-white'
                             : isPast
-                              ? 'border-edept-orange/70 bg-edept-orange/20 text-edept-orange'
+                              ? 'border-edept-orange/70 bg-[#f0ebe5] text-edept-orange'
                               : 'border-white/25 bg-white/80 text-edept-dark'
                         }`}
                       >

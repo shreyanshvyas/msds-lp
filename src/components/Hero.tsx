@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 import { fadeUp, staggerContainer, fadeIn } from "./Animations";
 import { program } from "@/lib/program-data";
-import hero from "/images/hero.jpeg";
+import hero from "/images/hero4.jpg";
 import iitc from "@/assets/iitc-white.png";
 import mu from "@/assets/mu-white.png";
 import edept from "@/assets/edept2.png";
